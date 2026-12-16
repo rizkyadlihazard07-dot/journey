@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bucin Adventure 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#fff0f5,#ffc9dc);
+    min-height: 100vh;
+    color: #873c5c;
+    overflow-x: hidden;
+}
+
+#hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.float {
+    position: absolute;
+    bottom: -50px;
+    animation: naik linear forwards;
+}
+
+@keyframes naik {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+main {
+    position: relative;
+    z-index: 1;
+    width: min(92%,620px);
+    margin: 28px auto;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 9px;
+    background: #ffffff90;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+#bar {
+    width: 8.33%;
+    height: 100%;
+    background: #ed6595;
+    transition: .4s;
+}
+
+.slide {
+    display: none;
+    background: #ffffffed;
+    border: 3px solid white;
+    border-radius: 28px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px #b94f7540;
+    animation: masuk .45s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes masuk {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.emoji {
+    font-size: 58px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    color: #e64f83;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+h2 {
+    color: #e64f83;
+    font-size: 21px;
+    margin: 12px 0;
+}
+
+p {
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+button {
+    border: 0;
+    background: #ed6595;
+    color: white;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px 4px;
+    transition: .2s;
+    box-shadow: 0 5px 12px #ed659540;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.option {
+    display: block;
+    width: 100%;
+    background: #fff0f5;
+    color: #a34368;
+    border: 2px solid #ffd1e0;
+    box-shadow: none;
+}
+
+.option:hover {
+    background: #ffd5e5;
+}
+
+.note {
+    background: #fff0f5;
+    padding: 17px;
+    border-radius: 18px;
+    margin-top: 16px;
+}
+
+.result {
+    font-weight: bold;
+    color: #e64f83;
+    margin: 14px 0;
+    min-height: 26px;
+}
+
+.small {
+    font-size: 12px;
+    color: #b17a91;
+}
+
+.footer {
+    text-align: center;
+    margin: 20px 0;
+    font-size: 12px;
+}
+
+.music {
+    background: #fff0f5;
+    padding: 14px;
+    border-radius: 18px;
+    margin: 16px 0;
+}
+
+.music iframe {
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.meter {
+    height: 10px;
+    background: #f8d5e2;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+#loveMeter {
+    height: 100%;
+    width: 0;
+    background: #e64f83;
+    transition: .4s;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<main>
+
+<div class="topline">
+    <span>💗 BUCIN ADVENTURE</span>
+    <span id="counter">Slide 1 / 12</span>
+</div>
+
+<div class="progress">
+    <div id="bar"></div>
+</div>
+
+<!-- SLIDE 1 -->
+<section class="slide active">
+
+<div class="emoji">💌</div>
+
+<p>ATTENTION PLEASE!!! 🚨</p>
+
+<h1>LOVE ADVENTURE</h1>
+<h2>Special Edition ❤️</h2>
+
+<p>
+Selamat datang di petualangan kecil
+yang dibuat dengan sedikit kegabutan,
+banyak senyuman, dan kasih sayang.
+<br><br>
+Website ini dibuat khusus untuk satu
+manusia spesial: KAMU.
+</p>
+
+<p>⚠️ Awas! Bisa bikin salting ❤️</p>
+
+<button onclick="next()">AKU SIAP! 🚀</button>
+
+</section>
+
+
+<!-- SLIDE 2 -->
+<section class="slide">
+
+<div class="emoji">🤨</div>
+
+<h1>PEMANASAN DULU...</h1>
+
+<p>
+Menurut kamu, siapa yang paling
+beruntung dalam hubungan ini?
+</p>
+
+<button class="option"
+onclick="pick(1,'Aku dong! Bisa punya kamu itu rezeki yang luar biasa 🥹❤️',2)">
+Aku, jelas! 😎
+</button>
+
+<button class="option"
+onclick="pick(1,'Kita berdua! Karena bisa saling menemukan dan memilih satu sama lain 💗',3)">
+Kita berdua! 🥰
+</button>
+
+<button class="option"
+onclick="pick(1,'Jawaban paling aman WKWKWK 🤣',1)">
+Rahasiaaa 🤭
+</button>
+
+<div class="result" id="r1"></div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 3 -->
+<section class="slide">
+
+<div class="emoji">🧠</div>
+
+<h1>TEBAK-TEBAKAN CINTA</h1>
+
+<p>
+Apa yang bertambah setiap hari,
+tapi semoga nggak pernah habis?
+</p>
+
+<button class="option"
+onclick="pick(2,'WKWKWK, semoga bukan tagihan kita ya 😭',0)">
+Tagihan 😭
+</button>
+
+<button class="option"
+onclick="pick(2,'BETULLL! Semoga rasa sayang kita terus bertambah 💗',3)">
+Rasa sayang ❤️
+</button>
+
+<button class="option"
+onclick="pick(2,'Kalau itu bertambah, kita harus olahraga bareng 🍔',1)">
+Daftar makanan favorit 🍜
+</button>
+
+<div class="result" id="r2"></div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 4: GAME SALTING -->
+<section class="slide">
+
+<div class="emoji">🎮</div>
+
+<h1>GAME: PILIH KARTU SALTING</h1>
+
+<p>
+Bayangkan kita sedang berdua.
+Pilih satu kartu kejutan!
+</p>
+
+<button class="option"
+onclick="flirt(0)">
+💌 Pesan rahasia
+</button>
+
+<button class="option"
+onclick="flirt(1)">
+👀 Tatapan 10 detik
+</button>
+
+<button class="option"
+onclick="flirt(2)">
+🫶 Genggam tangan
+</button>
+
+<button class="option"
+onclick="flirt(3)">
+💋 Bisikan manis
+</button>
+
+<div class="note">
+<div class="result" id="flirtResult">
+Pilih satu kalau berani 😏
+</div>
+</div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 5 -->
+<section class="slide">
+
+<div class="emoji">🐻</div>
+
+<h1>DATE IMPIAN KITA</h1>
+
+<p>
+Kalau besok kita punya satu hari
+khusus berdua, kamu pilih apa?
+</p>
+
+<button class="option"
+onclick="pick(3,'Date sederhana tapi kalau sama kamu jadi hari favorit 🌅',2)">
+Jalan sore lihat senja 🌅
+</button>
+
+<button class="option"
+onclick="pick(3,'Makan enak, cerita banyak, pulang bawa bahagia 🍜',2)">
+Kulineran sampai kenyang 🍜
+</button>
+
+<button class="option"
+onclick="pick(3,'Nggak perlu tempat mewah, asal sebelahan sama kamu 🥹',3)">
+Nonton dan pelukan 🧸
+</button>
+
+<div class="result" id="r3"></div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 6 -->
+<section class="slide">
+
+<div class="emoji">😈</div>
+
+<h1>UJIAN KESETIAAN</h1>
+
+<p>
+Seberapa sayang kamu sama aku?
+Jawab dengan jujur!
+</p>
+
+<button class="option"
+onclick="pick(4,'NAH GITU DONG! PINTER BANGET PACARKU 😭❤️',3)">
+SAYANG BANGET! ❤️
+</button>
+
+<button class="option"
+onclick="pick(4,'Hmm, malu-malu ternyata. Sini peluk dulu 🤭',2)">
+Sayang, tapi malu bilangnya 🙈
+</button>
+
+<button class="option"
+onclick="pick(4,'SYSTEM ERROR! TERDETEKSI GENGSI TINGGI 🤣',0)">
+Biasa aja 😐
+</button>
+
+<div class="result" id="r4"></div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 7 -->
+<section class="slide">
+
+<div class="emoji">💗</div>
+
+<h1>SEBERAPA COCOK KITA?</h1>
+
+<p>
+Apa yang paling kamu inginkan
+dalam hubungan kita?
+</p>
+
+<button class="option"
+onclick="pick(5,'Saling menjadi tempat pulang 🏡',3)">
+Saling jadi tempat pulang 🏡
+</button>
+
+<button class="option"
+onclick="pick(5,'Tumbuh bersama dan saling mendukung 🌱',3)">
+Tumbuh bersama 🌱
+</button>
+
+<button class="option"
+onclick="pick(5,'Banyak ketawa dan tetap memilih satu sama lain 🥰',3)">
+Bahagia lewat hal sederhana 🥰
+</button>
+
+<div class="result" id="r5"></div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 8 -->
+<section class="slide">
+
+<div class="emoji">🎂</div>
+
+<h1>DUA TAHUN BERLALU...</h1>
+
+<p>
+Dua tahun bertambah umurku.
+Tapi ada hadiah yang jauh lebih berharga:
+kamu yang ikut hadir dan menemani
+perjalanan itu.
+</p>
+
+<div class="note">
+
+<h2>🎉 2 TAHUN = BANYAK CERITA</h2>
+
+<p>
+Banyak tawa 😂<br>
+Banyak kenangan 📸<br>
+Banyak cerita 🤭<br>
+Dan semakin banyak rasa sayang 💗
+</p>
+
+</div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 9 -->
+<section class="slide">
+
+<div class="emoji">🥺</div>
+
+<h1>BOLEH JUJUR NGGAK?</h1>
+
+<div class="note">
+
+<p>
+Terima kasih sudah meluangkan waktu,
+mendengarkan cerita-ceritaku,
+menemani hari-hariku,
+dan menjadi bagian dari kebahagiaanku.
+</p>
+
+<p>
+Aku tahu kita nggak selalu sempurna.
+Mungkin ada hari yang melelahkan,
+salah paham, atau hal kecil
+yang bikin kesal.
+</p>
+
+<p>
+Tapi aku ingin kita terus belajar
+saling mengerti, bukan saling menyerah.
+❤️
+</p>
+
+</div>
+
+<button onclick="next()">AKU DENGERIN 🥹</button>
+
+</section>
+
+
+<!-- SLIDE 10: LAGU -->
+<section class="slide">
+
+<div class="emoji">🎵</div>
+
+<h1>LAGU UNTUK KAMU</h1>
+
+<p>
+Ada lagu yang ingin jadi soundtrack
+kecil untuk halaman ini.
+Putar dan nikmati bersama. 💗
+</p>
+
+<div class="music">
+
+<h2>Ed Sheeran - Perfect</h2>
+
+<iframe
+src="https://www.youtube-nocookie.com/embed/2Vv-BfVoq4g"
+title="Ed Sheeran Perfect"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+
+<p class="small">
+Tekan Play untuk memulai lagu.
+</p>
+
+</div>
+
+<button onclick="next()">LANJUT ➜</button>
+
+</section>
+
+
+<!-- SLIDE 11 -->
+<section class="slide">
+
+<div class="emoji">🎁</div>
+
+<h1>HASIL PETUALANGANMU!</h1>
+
+<p>
+Kamu sudah menyelesaikan semua
+tantangan bucin ini.
+</p>
+
+<div class="note">
+
+<h2>💗 POIN BUCIN KAMU</h2>
+
+<div class="meter">
+<div id="loveMeter"></div>
+</div>
+
+<p id="scoreText"></p>
+
+</div>
+
+<button onclick="showEnding()">
+LIHAT ENDING SPESIAL 💌
+</button>
+
+</section>
+
+
+<!-- SLIDE 12: ENDING -->
+<section class="slide">
+
+<div class="emoji" id="endingEmoji">
+💗🥹💗
+</div>
+
+<h1 id="endingTitle">TERIMA KASIH!</h1>
+
+<h2 id="endingSubtitle">
+Untuk Kamu, Manusia Favoritku.
+</h2>
+
+<div class="note">
+
+<p id="finalText"></p>
+
+</div>
+
+<div class="emoji">🫶🏻💐</div>
+
+<h2>END OF STORY...</h2>
+
+<p>
+Tapi bukan akhir dari cerita kita. ❤️
+</p>
+
+<button onclick="celebrate()">
+KIRIM 1000 HATI! 💌
+</button>
+
+<button onclick="restart()">
+MAIN LAGI 🔁
+</button>
+
+<div class="result" id="ending"></div>
+
+</section>
+
+
+<div class="footer">
+Made with love, sedikit kegabutan,
+dan 1000% rasa💗
+</div>
+
+</main>
+
+
+<script>
+
+let current = 0;
+let score = 0;
+
+const slides = document.querySelectorAll(".slide");
+const total = slides.length;
+
+let answered = {};
+
+function showSlide(n) {
+
+    slides[current].classList.remove("active");
+
+    current = n;
+
+    slides[current].classList.add("active");
+
+    document.getElementById("counter").innerText =
+    `Slide ${current+1} / ${total}`;
+
+    document.getElementById("bar").style.width =
+    ((current+1)/total*100) + "%";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+function next() {
+
+    if(current < total-1) {
+        showSlide(current+1);
+    }
+
+}
+
+
+// SISTEM JAWABAN DAN POIN
+
+function pick(id,message,points) {
+
+    if(!answered[id]) {
+
+        score += points;
+
+        answered[id] = true;
+
+    }
+
+    document.getElementById("r"+id).innerText =
+    message;
+
+    burst(12);
+
+}
+
+
+// GAME SALTING
+
+const flirts = [
+
+'“Kalau aku boleh minta satu hal, boleh nggak jadi alasan kamu tersenyum hari ini?” 💌',
+
+'Tatap mata selama 10 detik. Yang kalah harus bilang aku sayang kamu duluan! 👀❤️',
+
+'Genggam tanganmu pelan-pelan. Terus bilang: boleh aku nemenin kamu lebih lama? 🫶',
+
+'Bisik pelan: di antara banyak hal baik yang terjadi, ketemu kamu adalah salah satu favoritku. 🥹'
+
+];
+
+function flirt(i) {
+
+    document.getElementById("flirtResult").innerText =
+    flirts[i];
+
+    burst(20);
+
+    if(!answered.flirt) {
+
+        score += 2;
+
+        answered.flirt = true;
+
+    }
+
+}
+
+
+// SISTEM ENDING BERBEDA
+
+function showEnding() {
+
+    let title;
+    let subtitle;
+    let emoji;
+    let message;
+
+    if(score >= 15) {
+
+        title = "ENDING: PASANGAN PALING BUCIN";
+
+        subtitle = "Awas, senyummu ketahuan sampai sini!";
+
+        emoji = "💞🥹💞";
+
+        message = `
+Kamu resmi mendapatkan gelar:
+MANUSIA PALING BIKIN SALTING!
+
+Kalau boleh, aku ingin terus
+mengumpulkan cerita sederhana bersamamu.
+
+Nggak harus selalu mewah atau sempurna.
+Cukup kita saling memilih,
+saling menjaga, dan tumbuh bersama.
+
+Terima kasih sudah jadi bagian
+indah dalam hidupku.
+
+I LOVE YOU! ❤️
+`;
+
+    }
+
+    else if(score >= 8) {
+
+        title = "ENDING: ROMANTIS DIAM-DIAM";
+
+        subtitle = "Katanya biasa aja, tapi kok bikin hangat?";
+
+        emoji = "💗🙈💗";
+
+        message = `
+Kamu mungkin nggak selalu menunjukkan
+rasa sayang dengan kata-kata.
+
+Tapi hal kecil darimu tetap berarti.
+
+Aku nggak butuh hubungan sempurna.
+Aku cuma berharap kita terus jujur,
+saling memahami, dan membuat
+kenangan baru bersama.
+
+Makasih sudah hadir.
+Kamu spesial buat aku. ❤️
+`;
+
+    }
+
+    else {
+
+        title = "ENDING: SI PALING JAIM";
+
+        subtitle = "Gengsinya tinggi, tapi tetap aku sayang!";
+
+        emoji = "😏💘😏";
+
+        message = `
+WADUH! Poin bucinmu masih malu-malu!
+
+WKWKWK 🤣
+
+Tenang, ini cuma permainan.
+
+Kamu nggak perlu membuktikan
+rasa sayang lewat skor.
+
+Yang penting kita bisa saling menghargai,
+bicara jujur, dan membuat satu sama lain
+merasa nyaman.
+
+Kalau sudah siap,
+sini kirim satu pelukan! 🤗❤️
+`;
+
+    }
+
+    document.getElementById("endingTitle").innerText =
+    title;
+
+    document.getElementById("endingSubtitle").innerText =
+    subtitle;
+
+    document.getElementById("endingEmoji").innerText =
+    emoji;
+
+    document.getElementById("finalText").innerText =
+    message;
+
+    showSlide(11);
+
+}
+
+
+// METER POIN
+
+function updateScore() {
+
+    document.getElementById("loveMeter").style.width =
+    Math.min(score/17*100,100) + "%";
+
+    document.getElementById("scoreText").innerText =
+    `Kamu mengumpulkan ${score} poin bucin!`;
+
+}
+
+
+// ANIMASI HATI
+
+function burst(n=12) {
+
+    for(let i=0;i<n;i++) {
+        createHeart();
+    }
+
+}
+
+function createHeart() {
+
+    const h = document.createElement("div");
+
+    h.className = "float";
+
+    h.innerText = [
+        "❤️","💗","💕","💖",
+        "🥰","🧸","🌸"
+    ][Math.floor(Math.random()*7)];
+
+    h.style.left = Math.random()*100+"vw";
+
+    h.style.fontSize =
+    (18+Math.random()*25)+"px";
+
+    h.style.animationDuration =
+    (3+Math.random()*4)+"s";
+
+    document.getElementById("hearts")
+    .appendChild(h);
+
+    setTimeout(()=>h.remove(),7000);
+
+}
+
+
+// KIRIM 1000 HATI
+
+function celebrate() {
+
+    for(let i=0;i<100;i++) {
+
+        setTimeout(createHeart,i*35);
+
+    }
+
+    document.getElementById("ending").innerText =
+    "HATI BERHASIL DIKIRIM! 💗💗💗 Jangan lupa bahagia yaaa!";
+
+}
+
+
+// ULANG DARI AWAL
+
+function restart() {
+
+    score = 0;
+
+    answered = {};
+
+    document.querySelectorAll(".result")
+    .forEach(x=>x.innerText="");
+
+    document.getElementById("flirtResult").innerText =
+    "Pilih satu kalau berani 😏";
+
+    document.getElementById("loveMeter").style.width =
+    "0%";
+
+    showSlide(0);
+
+}
+
+
+// UPDATE SKOR SEBELUM SLIDE HASIL
+
+const originalNext = next;
+
+next = function() {
+
+    if(current === 9) {
+        updateScore();
+    }
+
+    originalNext();
+
+};
+
+
+// HATI OTOMATIS
+
+setInterval(createHeart,900);
+
+</script>
+
+</body>
+</html>
